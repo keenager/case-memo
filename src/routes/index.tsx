@@ -5,36 +5,25 @@ import CaseList from "@/components/home_screen/CaseList";
 import CourtSelect from "@/components/home_screen/CourtSelect";
 import SearchByCaseName from "@/components/home_screen/SearchByCaseName";
 import SearchByCaseNumber from "@/components/home_screen/SearchByCaseNumber";
+import TodoList from "@/components/section-detail/TodoList";
 import { Button } from "@/components/ui/button";
-import { camelizeKeys, type SnakeCase } from "@/lib/camelize";
-import type { CaseInDB, CaseInFront } from "@/lib/case";
+import type { SnakeCase } from "@/lib/camelize";
 import { type Court, getCourtList } from "@/lib/court";
-import { strToDate } from "@/lib/date";
 import { getDB } from "@/lib/db/db";
+import { getCases } from "@/lib/db/read";
 import { useDefaultCourt } from "@/store/settings";
+import { useTodo } from "@/store/todo";
 
 export const Route = createFileRoute("/")({
 	loader: async () => {
 		const db = await getDB();
-
-		const cases: CaseInDB[] = await db.select(`
-			SELECT cases.*, courts.name AS court_name 
-			FROM cases
-			JOIN courts
-			ON cases.court_id = courts.id`);
-		cases.forEach((c) => {
-			c.court_id = c.court_id.toString();
-		});
-
 		const courts: SnakeCase<Court>[] = await db.select("SELECT * FROM courts");
 		const filteredCourts = getCourtList(courts);
 
 		return {
-			cases: cases.map((row) => {
-				const newRow = { ...row, filed_at: strToDate(row.filed_at) };
-				return camelizeKeys(newRow);
-			}) as CaseInFront[],
+			cases: await getCases(),
 			courts: filteredCourts,
+			// todoList: todoListWithOrder,
 		};
 	},
 	component: Index,
@@ -42,12 +31,15 @@ export const Route = createFileRoute("/")({
 
 function Index() {
 	const { cases, courts } = Route.useLoaderData();
+
 	// console.log("Loaded cases:", cases);
 	const setSelectedCourtId = useDefaultCourt((state) => state.updateCourtId);
 	const [searchNumber, setSearchNumber] = useState<string | undefined>(
 		undefined,
 	);
 	const [searchName, setSearchName] = useState<string | undefined>(undefined);
+
+	const todoList = useTodo((s) => s.todoList);
 
 	return (
 		<div className="p-2">
@@ -77,6 +69,10 @@ function Index() {
 				courts={courts}
 				search={{ byNumber: searchNumber, byName: searchName }}
 			/>
+			<div className="mt-3">
+				할 일 목록
+				{todoList && todoList.length > 0 && <TodoList todoList={todoList} />}
+			</div>
 		</div>
 	);
 }

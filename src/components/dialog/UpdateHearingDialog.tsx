@@ -12,7 +12,7 @@ import {
 	type HearingInList,
 	newHearingFormSchema,
 } from "@/lib/hearing";
-import { useHearing } from "@/store/hearing";
+import { setHearingList, setSelectedId, useHearing } from "@/store/hearing";
 import { Button } from "../ui/button";
 import { DatePickField } from "./fields/DatePickField";
 import TimePickField from "./fields/TimePickField";
@@ -25,8 +25,6 @@ type Props = {
 export default function UpdateHearingDialog({ targetHearing }: Props) {
 	const caseId = useParams({ strict: false }).caseId!;
 	const [open, setOpen] = useState(false);
-	const setHearingList = useHearing((state) => state.setHearingList);
-	const setSelectedId = useHearing((state) => state.setSelectedId);
 
 	const navi = useNavigate();
 
@@ -73,7 +71,7 @@ export default function UpdateHearingDialog({ targetHearing }: Props) {
 			//TODO: caseId가 여기 한군데에서만 쓰이는데, prop으로 받지 않고 route 훅을 통해 여기서 불러올 수 있을 듯.
 			navi({
 				to: "/$caseId/hearings/$hearingId",
-				params: { caseId, hearingId: targetHearing.id },
+				params: { caseId, hearingId: String(targetHearing.id) },
 				search: { hearingOrder: idx },
 				// reloadDocument: true,
 			});

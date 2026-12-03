@@ -22,8 +22,9 @@ export const createUpdateTodo = async (
 			break;
 		case "undefined":
 			result = await db.execute(
-				"INSERT into todos (hearing_id, content, due_date, is_done) VALUES ($1, $2, $3, $4)",
+				"INSERT into todos (case_id, hearing_id, content, due_date, is_done) VALUES ($1, $2, $3, $4, $5)",
 				[
+					newTodo.caseId,
 					newTodo.hearingId,
 					newTodo.content,
 					newTodo.dueDate,

@@ -1,11 +1,37 @@
 import { type CamelCase, camelizeKeys, type SnakeCase } from "@/lib/camelize";
+import type { CaseInFront } from "@/lib/case";
+import { strToDate } from "@/lib/date";
 import type { Memo } from "@/lib/memo/types";
+import type { CaseInDB } from "../case";
 import type { FlowEdge, FlowNode } from "../diagram/types";
 import { handleError } from "../error";
 import type { HearingInDB } from "../hearing";
 import type { SectionCategory } from "../sections";
-import type { TodoInDB } from "../todo/types";
+import type { TodoInDB, TodoInFrontWithInfo } from "../todo/types";
 import { getDB } from "./db";
+
+export const getCases = async () => {
+	//TODO: 하나 불러오는 경우와 둘 이상 불러오는 경우 함께 처리
+	const db = await getDB();
+
+	const loadedCases: CaseInDB[] = await db.select(`
+				SELECT cases.*, courts.name AS court_name 
+				FROM cases
+				JOIN courts
+				ON cases.court_id = courts.id`);
+	// cases.forEach((c) => {
+	// 	c.court_id = c.court_id.toString();
+	// });
+	const polished = loadedCases.map((row) => {
+		const newRow = {
+			...row,
+			court_id: String(row.court_id),
+			filed_at: strToDate(row.filed_at),
+		};
+		return camelizeKeys(newRow);
+	}) as CaseInFront[];
+	return polished;
+};
 
 export const getMemo = async ({
 	caseId,
@@ -39,8 +65,8 @@ export const getCaseNumber = async (caseId: number) => {
 };
 
 export const getHearingData = async (
-	caseId: string,
-	hearingId?: string,
+	caseId: number,
+	hearingId?: number,
 ): Promise<CamelCase<HearingInDB> | CamelCase<HearingInDB>[]> => {
 	const db = await getDB();
 	if (hearingId) {
@@ -84,12 +110,40 @@ export const getFlowEdges = async (memoId: number | undefined) => {
 	return result.length > 0 ? result.map((row) => camelizeKeys(row)) : [];
 };
 
-export const readTodos = async () => {
+export const readTodos = async (): Promise<TodoInFrontWithInfo[] | null> => {
 	try {
 		const db = await getDB();
-		const result: TodoInDB[] = await db.select("SELECT * FROM todos");
+		const result: TodoInDB[] = await db.select(
+			"SELECT * FROM todos ORDER BY due_date ASC",
+		);
 
-		return result.map((t) => ({ ...t, is_done: Boolean(t.is_done) }));
+		if (result.length === 0) {
+			return null;
+		} else {
+			const todoList = result
+				.map((t) => camelizeKeys(t))
+				.map((t) => ({
+					...t,
+					dueDate: new Date(t.dueDate),
+					isDone: Boolean(t.isDone),
+				}));
+
+			const todoListWithInfo: TodoInFrontWithInfo[] = await Promise.all(
+				todoList.map(async (todo) => {
+					const [caseInfo] = (await db.select(
+						"SELECT case_number, case_name FROM cases WHERE id = $1",
+						[todo.caseId],
+					)) as { case_number: string; case_name: string }[];
+					const hearingList = (await getHearingData(
+						todo.caseId,
+					)) as CamelCase<HearingInDB>[];
+					const order = hearingList.findIndex((h) => h.id === todo.hearingId);
+					return { ...todo, hearingOrder: order, ...camelizeKeys(caseInfo) };
+				}),
+			);
+
+			return todoListWithInfo;
+		}
 	} catch (error) {
 		handleError(error);
 		return [];

@@ -9,10 +9,21 @@ export const TodoFormSchema = z.object({
 	}),
 });
 
-type TodoBasic = { id: number; hearingId: number; isDone: boolean };
+type TodoBasic = {
+	id: number;
+	caseId: number;
+	hearingId: number;
+	isDone: boolean;
+};
 type TodoInForm = z.infer<typeof TodoFormSchema>;
+type AdditionalInfo = {
+	caseNumber?: string;
+	caseName?: string;
+	hearingOrder?: number;
+};
 
 export type TodoInFront = TodoBasic & TodoInForm;
+export type TodoInFrontWithInfo = TodoInFront & AdditionalInfo;
 
 export type TodoInDB = SnakeCase<
 	TodoBasic & Omit<TodoInForm, "dueDate"> & { dueDate: string }

@@ -1,36 +1,36 @@
 import { Link, useParams } from "@tanstack/react-router";
+import { cn } from "cn";
 import { useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { formattedDate } from "@/lib/date";
+import { diffDays, formattedDate } from "@/lib/date";
 import { createUpdateTodo } from "@/lib/db/createUpdate";
 import { handleError } from "@/lib/error";
-import type { TodoInFront } from "@/lib/todo/types";
-import { setSelectedId, useHearing } from "@/store/hearing";
+import type { TodoInFrontWithInfo } from "@/lib/todo/types";
+import { setSelectedId } from "@/store/hearing";
 import { setTodoList, useTodo } from "@/store/todo";
 import DeleteTodo from "./DeleteTodo";
 
-export default function TodoList({ todoList }: { todoList: TodoInFront[] }) {
-	const { caseId } = useParams({ from: "/$caseId/hearings" });
+type Props = {
+	todoList: TodoInFrontWithInfo[];
+};
+
+export default function TodoList({ todoList }: Props) {
 	return (
 		<ol className="list-decimal list-inside pl-3">
 			{todoList.map((t) => (
-				<TodoListItem key={t.id} caseId={caseId} todo={t} />
+				<TodoItem key={t.id} todo={t} />
 			))}
 		</ol>
 	);
 }
 
-const TodoListItem = ({
-	caseId,
-	todo,
-}: {
-	caseId: string;
-	todo: TodoInFront;
-}) => {
+const TodoItem = ({ todo }: { todo: TodoInFrontWithInfo }) => {
+	const { caseId } = useParams({ strict: false });
 	const [isDone, setIsDone] = useState(!!todo.isDone);
-	const hearingList = useHearing((s) => s.hearingList);
-	const idx = hearingList.findIndex((h) => +h.id === todo.hearingId);
+	// const hearingList = useHearing((s) => s.hearingList);
+	//TODO: 최상위 라우터에서 새로고침을 하면 hearingList를 다시 불러오지 않기 때문에(loader가 하위 라우터에 있음) 문제가 생김.
+	// const idx = hearingList.findIndex((h) => h.id === todo.hearingId);
 	const changeHandler = async (val: boolean) => {
 		const updatedTodo = { ...todo, isDone: val };
 		try {
@@ -47,6 +47,10 @@ const TodoListItem = ({
 			handleError(error);
 		}
 	};
+	const caseInfo = caseId ? "" : `[${todo.caseNumber} ${todo.caseName}]`;
+	const dDay = diffDays(new Date(), todo.dueDate);
+	const dueInfo = `${formattedDate(todo.dueDate)}까지(${dDay ? `D-${dDay}` : "D-day"})`;
+
 	return (
 		<li>
 			<Field
@@ -60,21 +64,22 @@ const TodoListItem = ({
 					onCheckedChange={changeHandler}
 				/>
 				<FieldLabel htmlFor={`checkbox-${todo.id}`}>
-					{formattedDate(todo.dueDate)}까지: {todo.content}
 					<Link
 						to="/$caseId/hearings/$hearingId"
 						params={{
-							caseId,
+							caseId: String(todo.caseId),
 							hearingId: String(todo.hearingId),
 						}}
-						search={{ hearingOrder: idx }}
+						search={{ hearingOrder: todo.hearingOrder }}
 						onClick={() => {
 							setSelectedId(todo.hearingId);
 						}}
-						className="underline decoration-sky-500 decoration-2 underline-offset-4"
+						className={cn(
+							"underline decoration-sky-500 decoration-2 underline-offset-4",
+							dDay === 0 ? "text-red-500" : "",
+						)}
 					>
-						{`[${formattedDate(hearingList[idx].hearingDate)}
-						${hearingList[idx].hearingTime} ${idx + 1}차 기일]`}
+						{`${caseInfo} ${dueInfo}: ${todo.content}`}
 					</Link>
 				</FieldLabel>
 				<DeleteTodo todo={todo} />
