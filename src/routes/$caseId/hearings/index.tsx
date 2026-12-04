@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import TodoList from "@/components/section-detail/TodoList";
 import { formattedDate } from "@/lib/date";
-import { getNoShowHearings } from "@/lib/hearing";
+import { getNoShowHearings } from "@/lib/hearing/utils";
 import { useHearing } from "@/store/hearing";
 import { useTodo } from "@/store/todo";
 

@@ -10,11 +10,8 @@ import MakeDialog from "@/components/dialog/MakeDialog";
 import { Button } from "@/components/ui/button";
 import { getDB } from "@/lib/db/db";
 import { handleError } from "@/lib/error";
-import {
-	checkSameHearing,
-	getSortedHearingList,
-	newHearingFormSchema,
-} from "@/lib/hearing";
+import { newHearingFormSchema } from "@/lib/hearing/types";
+import { checkSameHearing, getSortedHearingList } from "@/lib/hearing/utils";
 import { setHearingList, setSelectedId, useHearing } from "@/store/hearing";
 
 export default function NewHearingDialog() {

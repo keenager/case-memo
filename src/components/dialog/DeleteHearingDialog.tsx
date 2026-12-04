@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formattedDate } from "@/lib/date";
 import { deleteHearing } from "@/lib/db/delete";
-import type { HearingInList } from "@/lib/hearing";
+import type { HearingInList } from "@/lib/hearing/types";
 import { setHearingList, useHearing } from "@/store/hearing";
 import { MakeAlertDialog } from "./MakeAlertDialog";
 

@@ -10,11 +10,12 @@ import {
 } from "@/components/ui/field";
 import { PARTIES } from "@/lib/commonType";
 import { formattedDate } from "@/lib/date";
-import { getNoShowHearings, initialHearingData } from "@/lib/hearing";
 import {
 	saveAttendanceStatus,
 	saveNoStateStatus,
 } from "@/lib/hearing/attendance";
+import { initialHearingData } from "@/lib/hearing/types";
+import { getNoShowHearings } from "@/lib/hearing/utils";
 import { setHearingDataListWithPrev, useHearing } from "@/store/hearing";
 import { toast } from "../ui/toast";
 

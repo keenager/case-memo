@@ -6,12 +6,8 @@ import { useForm } from "react-hook-form";
 import type z from "zod";
 import { getDB } from "@/lib/db/db";
 import { handleError } from "@/lib/error";
-import {
-	checkSameHearing,
-	getSortedHearingList,
-	type HearingInList,
-	newHearingFormSchema,
-} from "@/lib/hearing";
+import { type HearingInList, newHearingFormSchema } from "@/lib/hearing/types";
+import { checkSameHearing, getSortedHearingList } from "@/lib/hearing/utils";
 import { setHearingList, setSelectedId, useHearing } from "@/store/hearing";
 import { Button } from "../ui/button";
 import { DatePickField } from "./fields/DatePickField";

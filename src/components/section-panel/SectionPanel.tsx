@@ -1,5 +1,5 @@
 import { PlusIcon } from "lucide-react";
-import { SECTION_CATEGORIES, SECTIONS } from "@/lib/sections";
+import { SECTION_CATEGORIES, SECTIONS } from "@/lib/constants/sections";
 import { Button } from "../ui/button";
 import SectionItem from "./SectionItem";
 

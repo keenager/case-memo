@@ -4,13 +4,13 @@ import MemoEditor from "@/components/editor/MemoEditor";
 import MemoLayout, {
 	type MemoLayoutProps,
 } from "@/components/section-detail/MemoLayout";
+import { SECTIONS } from "@/lib/constants/sections";
 import {
 	getCaseNumber,
 	getFlowEdges,
 	getFlowNodes,
 	getMemo,
 } from "@/lib/db/read";
-import { SECTIONS } from "@/lib/sections";
 import { useFlow } from "@/store/diagram";
 import { useMemo } from "@/store/memo";
 

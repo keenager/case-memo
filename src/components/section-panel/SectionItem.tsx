@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { Section } from "@/lib/sections";
+import type { Section } from "@/lib/constants/sections";
 import { Button } from "../ui/button";
 
 export default function SectionItem({ section }: { section: Section }) {

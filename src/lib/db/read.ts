@@ -3,10 +3,10 @@ import type { CaseInFront } from "@/lib/case";
 import { strToDate } from "@/lib/date";
 import type { Memo } from "@/lib/memo/types";
 import type { CaseInDB } from "../case";
+import type { SectionCategory } from "../constants/sections";
 import type { FlowEdge, FlowNode } from "../diagram/types";
 import { handleError } from "../error";
 import type { HearingInDB } from "../hearing";
-import type { SectionCategory } from "../sections";
 import type { TodoInDB, TodoInFrontWithInfo } from "../todo/types";
 import { getDB } from "./db";
 
