@@ -49,7 +49,7 @@ export default function NewHearingDialog() {
 			);
 			// console.log("Hearing saved:", result);
 
-			const newHearingId = result.lastInsertId!.toString();
+			const newHearingId = result.lastInsertId!;
 			let idx: number = -1;
 
 			const tempList = [

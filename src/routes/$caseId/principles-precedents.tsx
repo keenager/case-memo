@@ -8,7 +8,7 @@ import { SECTIONS } from "@/lib/sections";
 
 export const Route = createFileRoute("/$caseId/principles-precedents")({
 	loader: async ({ params }) => {
-		const caseNumber = await getCaseNumber(params.caseId);
+		const caseNumber = await getCaseNumber(Number(params.caseId));
 
 		const loadedMemo = await getMemo({
 			caseId: params.caseId,

@@ -1,12 +1,16 @@
-import type { Case } from "@/lib/hearing";
+// import type { Case } from "@/lib/hearing";
 
-export default function CaseName({ selectedCase }: { selectedCase: Case }) {
+export default function CaseName({
+	caseType,
+	caseName,
+}: {
+	caseType: string;
+	caseName: string;
+}) {
 	return (
 		<>
-			{selectedCase.caseType === "CRIMINAL" && (
-				<p className="text-sm">defendantSummary</p>
-			)}
-			<p className="text-sm text-muted-foreground">{selectedCase.caseName}</p>
+			{caseType === "CRIMINAL" && <p className="text-sm">defendantSummary</p>}
+			<p className="text-sm text-muted-foreground">{caseName}</p>
 		</>
 	);
 }

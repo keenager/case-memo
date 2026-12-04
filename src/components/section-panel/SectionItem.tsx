@@ -1,12 +1,10 @@
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import type { Section } from "@/lib/sections";
 import { Button } from "../ui/button";
 
 export default function SectionItem({ section }: { section: Section }) {
-	const { caseNumber } = useParams({ strict: false });
-
 	return (
-		<Link to={section.route} params={{ caseNumber: caseNumber ?? "" }}>
+		<Link to={section.route}>
 			<Button
 				// onClick={() => setSelectedSectionId(s.id)}
 				className={`w-full text-left px-4 py-2 text-sm transition-colors ${
