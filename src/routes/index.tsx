@@ -71,7 +71,7 @@ function Index() {
 			/>
 			<div className="mt-3">
 				할 일 목록
-				{todoList && todoList.length > 0 && <TodoList todoList={todoList} />}
+				<TodoList todoList={todoList} />
 			</div>
 		</div>
 	);

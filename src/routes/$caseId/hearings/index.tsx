@@ -10,9 +10,12 @@ export const Route = createFileRoute("/$caseId/hearings/")({
 });
 
 function RouteComponent() {
+	const { caseId } = Route.useParams();
 	const hearingDataList = useHearing((s) => s.hearingDataList);
 	const noShowHearings = getNoShowHearings(hearingDataList);
-	const todoList = useTodo((s) => s.todoList);
+	const todoList = useTodo((s) => s.todoList)?.filter(
+		(t) => t.caseId === Number(caseId),
+	);
 
 	return (
 		<div className="m-2 w-full">
@@ -27,7 +30,7 @@ function RouteComponent() {
 					))}
 				</ol>
 				<li>TO-DO</li>
-				{todoList && todoList.length > 0 && <TodoList todoList={todoList} />}
+				<TodoList todoList={todoList} />
 			</ul>
 		</div>
 	);
