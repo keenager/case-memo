@@ -13,6 +13,7 @@ import { MenuBar } from "./menu-bar/MenuBar";
 import "./styles.css";
 import "./editor.css";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
+import { TableKit } from "@tiptap/extension-table";
 import { syncDBandListWithDoc } from "@/lib/todo/syncDB";
 import { TodoHighlight } from "./custom-extensions/TodoHighlight";
 
@@ -27,8 +28,14 @@ export default function MemoEditor(props: ArgsForEditor) {
 			TaskItem.configure({ nested: true }),
 			TodoHighlight,
 			UniqueID.configure({ types: ["heading", "paragraph"] }),
+			TableKit,
 		],
-		content: contents ? JSON.parse(contents) : "",
+		content: contents?.trim()
+			? JSON.parse(contents)
+			: sectionCategory === "hearings" ||
+					sectionCategory === "arguments-summary"
+				? skeleton
+				: "",
 		editorProps: {
 			attributes: { class: "prose prose-sm max-w-none focus:outline-none" },
 		},
@@ -68,3 +75,18 @@ export default function MemoEditor(props: ArgsForEditor) {
 		</>
 	);
 }
+
+const skeleton = `
+        <table>
+          <tbody>
+            <tr>
+              <th>원고</th>
+              <th>피고</th>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      `;
