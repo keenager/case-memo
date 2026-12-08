@@ -1,6 +1,6 @@
 /* Basic editor styles */
 .tiptap {
-	:first-child {
+	:first-child:not(th > p, td > p) {
 		margin-top: 0;
 	}
 
@@ -98,18 +98,23 @@
 			width: auto;
 		}
 
+		th,
+		td > p {
+			font-size: medium;
+		}
+
 		th {
 			text-align: center;
 
 			p {
-				margin-top: 2px !important;
+				margin-top: 2px;
 				margin-bottom: 5px;
 			}
 		}
 
 		td {
 			p {
-				margin-top: 0.75em !important;
+				margin-top: 0.75em;
 				margin-bottom: 0.75em;
 				padding-left: 0.5em;
 				padding-right: 0.5em;
@@ -119,10 +124,6 @@
 		th + th,
 		td + td {
 			border-left: 1px solid #e5e7eb;
-		}
-
-		p {
-			font-size: small;
 		}
 	}
 }
