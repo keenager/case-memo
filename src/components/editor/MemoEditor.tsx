@@ -15,7 +15,10 @@ import "./editor.css";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { TableKit } from "@tiptap/extension-table";
 import { syncDBandListWithDoc } from "@/lib/todo/syncDB";
+import Slash from "./custom-extensions/slash/Slash";
+import suggestion from "./custom-extensions/slash/suggestion";
 import { TodoHighlight } from "./custom-extensions/TodoHighlight";
+import { EvidenceBadgeNode } from "./custom-nodes/EvidenceBadgeNode";
 
 export default function MemoEditor(props: ArgsForEditor) {
 	const { sectionCategory, contents } = props;
@@ -29,6 +32,8 @@ export default function MemoEditor(props: ArgsForEditor) {
 			TodoHighlight,
 			UniqueID.configure({ types: ["heading", "paragraph"] }),
 			TableKit,
+			EvidenceBadgeNode,
+			Slash.configure({ suggestion }),
 		],
 		content: contents?.trim()
 			? JSON.parse(contents)
