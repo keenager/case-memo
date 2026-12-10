@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default function EvidenceBadgeComponent({
 	node,
-	deleteNode,
+	// deleteNode,
 }: NodeViewProps) {
 	const { label } = node.attrs;
 

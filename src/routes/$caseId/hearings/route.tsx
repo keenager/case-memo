@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import type { CamelCase } from "@/lib/camelize";
 import { formattedDate, strToDate } from "@/lib/date";
 import { getHearingData } from "@/lib/db/read";
-import type { HearingInDB, HearingInList } from "@/lib/hearing";
+import type { HearingInDB, HearingInList } from "@/lib/hearing/types";
 import {
 	setHearingDataList,
 	setHearingList,

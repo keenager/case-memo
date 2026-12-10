@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { CamelCase } from "@/lib/camelize";
-import type { HearingInDB, HearingInList } from "@/lib/hearing";
+import type { HearingInDB, HearingInList } from "@/lib/hearing/types";
 
 type State = {
 	hearingList: HearingInList[];

@@ -6,7 +6,7 @@ import type { CaseInDB } from "../case";
 import type { SectionCategory } from "../constants/sections";
 import type { FlowEdge, FlowNode } from "../diagram/types";
 import { handleError } from "../error";
-import type { HearingInDB } from "../hearing";
+import type { HearingInDB } from "../hearing/types";
 import type { TodoInDB, TodoInFrontWithInfo } from "../todo/types";
 import { getDB } from "./db";
 

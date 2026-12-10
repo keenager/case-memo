@@ -11,7 +11,7 @@ export const EvidenceBadgeNode = Node.create({
 	addAttributes() {
 		return {
 			label: {
-				default: "증거",
+				default: "evidence-badge",
 				parseHTML(element) {
 					return element.getAttribute("data-label") || element.textContent;
 				},
@@ -38,11 +38,8 @@ export const EvidenceBadgeNode = Node.create({
 	renderHTML({ node, HTMLAttributes }) {
 		return [
 			"span",
-			mergeAttributes(
-				HTMLAttributes,
-				{ "data-type": "evidence-badge" },
-				node.attrs.label,
-			),
+			mergeAttributes(HTMLAttributes, { "data-type": "evidence-badge" }),
+			node.attrs.label,
 		];
 	},
 

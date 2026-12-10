@@ -1,12 +1,115 @@
 import { computePosition, flip, offset, shift } from "@floating-ui/react";
-import type { Editor } from "@tiptap/core";
+import type { Editor, Range } from "@tiptap/core";
 import { posToDOMRect, ReactRenderer } from "@tiptap/react";
+import type { SuggestionProps } from "@tiptap/suggestion";
 import {
-	CommandList,
-	type CommandListProps,
-	type CommandListRef,
-} from "./CommandList";
-import type { CommandItem, CommandOptions } from "./Slash";
+	SCommandList,
+	type SCommandListProps,
+	type SCommandListRef,
+} from "./SCommandList";
+import type { SCommandOptions } from "./Slash";
+
+type SCommandItemTitle = "증거" | "서면";
+
+export interface SCommandItem {
+	title: SCommandItemTitle;
+	data: Record<string, string>;
+	command: (props: {
+		editor: Editor;
+		range: Range;
+		data: Record<string, string>;
+	}) => void;
+}
+
+const suggestion: SCommandOptions["suggestion"] = {
+	items: ({ query }) => {
+		const list: SCommandItem[] = [
+			{
+				title: "증거",
+				data: {},
+				command: ({ editor, range, data }) => {
+					editor
+						.chain()
+						.focus()
+						.deleteRange(range)
+						.insertContent({
+							type: "evidence-badge",
+							attrs: { label: data.eviName },
+						})
+						.run();
+				},
+			},
+			{
+				title: "서면",
+				data: {},
+				command({ editor, range, data }) {
+					console.log("data from suggestion: ", data);
+					editor
+						.chain()
+						.focus()
+						.deleteRange(range)
+						.insertContent({
+							type: "evidence-badge",
+							attrs: { label: `${data.paperDate}자 서면` },
+						})
+						.run();
+				},
+			},
+		];
+		return list.filter((item) =>
+			item.title.toLowerCase().startsWith(query.toLowerCase()),
+		);
+	},
+
+	render: () => {
+		let component: ReactRenderer<SCommandListRef, SCommandListProps> | null =
+			null;
+		let currentProps: SuggestionProps<SCommandItem, SCommandItem>;
+		return {
+			onStart: (props) => {
+				currentProps = props;
+				component = new ReactRenderer(SCommandList, {
+					props,
+					editor: props.editor,
+				});
+
+				if (!props.clientRect) {
+					return;
+				}
+
+				component.element.style.position = "absolute";
+				document.body.appendChild(component.element);
+				updatePosition(props.editor, component.element);
+			},
+			onUpdate: (props) => {
+				currentProps = props;
+				component?.updateProps(props);
+				if (component && props.clientRect) {
+					updatePosition(props.editor, component.element);
+				}
+			},
+			onKeyDown: (props) => {
+				if (props.event.key === "Escape") {
+					component?.destroy();
+					component?.element.remove();
+					currentProps.editor
+						.chain()
+						.focus()
+						.deleteRange(currentProps.range)
+						.run();
+					return true;
+				}
+				return component?.ref?.onKeyDown(props) ?? false;
+			},
+			onExit: (props) => {
+				component?.destroy();
+				component?.element.remove();
+				const { from: target } = props.editor.state.selection;
+				props.editor.chain().deleteRange({ from: target - 1, to: target });
+			},
+		};
+	},
+};
 
 const updatePosition = async (editor: Editor, element: HTMLElement) => {
 	const virtualElement = {
@@ -26,79 +129,6 @@ const updatePosition = async (editor: Editor, element: HTMLElement) => {
 	element.style.position = "strategy";
 	element.style.left = `${position.x}px`;
 	element.style.top = `${position.y}px`;
-};
-
-const suggestion: CommandOptions["suggestion"] = {
-	items: ({ query }) => {
-		const list: CommandItem[] = [
-			{
-				title: "증거",
-				command: ({ editor, range }) => {
-					editor
-						.chain()
-						.focus()
-						.deleteRange(range)
-						.insertContent({
-							type: "evidence-badge",
-							attrs: { label: "증거 배지" },
-						})
-						.run();
-				},
-			},
-			{
-				title: "다른 기능",
-				command({ editor, range }) {
-					editor
-						.chain()
-						.focus()
-						.deleteRange(range)
-						.insertContent("다른 기능")
-						.run();
-				},
-			},
-		];
-		return list.filter((item) =>
-			item.title.toLowerCase().startsWith(query.toLowerCase()),
-		);
-	},
-	render: () => {
-		let component: ReactRenderer<CommandListRef, CommandListProps> | null =
-			null;
-		return {
-			onStart: (props) => {
-				component = new ReactRenderer(CommandList, {
-					props,
-					editor: props.editor,
-				});
-
-				if (!props.clientRect) {
-					return;
-				}
-
-				component.element.style.position = "absolute";
-				document.body.appendChild(component.element);
-				updatePosition(props.editor, component.element);
-			},
-			onUpdate: (props) => {
-				component?.updateProps(props);
-				if (component && props.clientRect) {
-					updatePosition(props.editor, component.element);
-				}
-			},
-			onKeyDown: (props) => {
-				if (props.event.key === "Escape") {
-					component?.destroy();
-					component?.element.remove();
-					return true;
-				}
-				return component?.ref?.onKeyDown(props) ?? false;
-			},
-			onExit: () => {
-				component?.destroy();
-				component?.element.remove();
-			},
-		};
-	},
 };
 
 export default suggestion;
