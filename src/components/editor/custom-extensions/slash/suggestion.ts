@@ -43,7 +43,6 @@ const suggestion: SCommandOptions["suggestion"] = {
 				title: "서면",
 				data: {},
 				command({ editor, range, data }) {
-					console.log("data from suggestion: ", data);
 					editor
 						.chain()
 						.focus()

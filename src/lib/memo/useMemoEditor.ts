@@ -58,7 +58,6 @@ export const useMemoEditor = ({
 			console.log("업데이트!!!");
 		}, 1500),
 	).current;
-	// console.log("MemoEditor contents:", contents);
 
 	useEffect(() => {
 		if (!editor || !todoList) return;
@@ -86,8 +85,6 @@ export const useMemoEditor = ({
 			});
 		});
 		// editor.commands.focus("start");
-
-		// console.log("MemoEditor contents changed:", contents);
 	}, [editor, flowNodes, todoList]);
 
 	return { showNoti, debouncedSave };

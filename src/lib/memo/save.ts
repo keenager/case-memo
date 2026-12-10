@@ -18,7 +18,6 @@ export async function saveMemo(args: ArgsForSaveMemo) {
 	const { caseId, sectionCategory, contents } = args;
 	// const setCurrentMemoId = useMemo((state) => state.setCurrentMemoId);
 
-	console.log("contents to save: ", contents);
 	const db = await getDB();
 
 	const existingMemo = await getMemo({
@@ -28,11 +27,10 @@ export async function saveMemo(args: ArgsForSaveMemo) {
 	});
 
 	if (existingMemo) {
-		const result = await db.execute(
+		await db.execute(
 			`UPDATE memos SET contents = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2`,
 			[JSON.stringify(contents), existingMemo.id],
 		);
-		console.log("Memo updated:", result);
 	} else {
 		let queryForInsert =
 			"INSERT INTO memos (case_id, section_type, contents) VALUES ($1, $2, $3)";
@@ -46,15 +44,8 @@ export async function saveMemo(args: ArgsForSaveMemo) {
 			queryForInsert =
 				"INSERT INTO memos (case_id, section_type, hearing_id, contents) VALUES ($1, $2, $3, $4)";
 			bindValuesForInsert.splice(2, 0, args.hearingId);
-			// console.log("bindValuesForInsert: ", bindValuesForInsert);
 		}
 		const result = await db.execute(queryForInsert, bindValuesForInsert);
 		useMemo.getState().setCurrentMemoId(result.lastInsertId);
-		console.log("Memo saved:", result);
 	}
-
-	// const tables = await db.select(
-	// 	"SELECT name FROM sqlite_master WHERE type='table'",
-	// );
-	// console.log("Tables:", tables);
 }

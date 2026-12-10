@@ -8,7 +8,6 @@ import {
 	MenuSeparator,
 	MenuWrapper,
 } from "@/components/ui/bubble-menu";
-import { useTodo } from "@/store/todo";
 import TodoDeleteDialog from "./TodoDeleteDialog";
 
 export default function BubbleMenuForTodo({ editor }: { editor: Editor }) {
@@ -25,8 +24,6 @@ export default function BubbleMenuForTodo({ editor }: { editor: Editor }) {
 					const todoId = editor.getAttributes("todoHighlight").todoId as
 						| string
 						| undefined;
-					console.log("todoId: ", todoId);
-					console.log("todoList: ", useTodo.getState().todoList);
 					setTargetTodoId(todoId);
 				},
 			}}

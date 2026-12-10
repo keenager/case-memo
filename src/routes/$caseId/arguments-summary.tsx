@@ -24,13 +24,10 @@ export const Route = createFileRoute("/$caseId/arguments-summary")({
 		const contents = loadedMemo?.contents;
 		// memo의 id를 스토어에 저장
 		useMemo.setState({ currentMemoId: loadedMemo?.id });
-		// console.log("loadedMemo?.id: ", loadedMemo?.id);
 
 		// 해당 메모에서 저장된 react flow 정보 불러오기
 		const flowNodes = await getFlowNodes(loadedMemo?.id);
 		const flowEdges = await getFlowEdges(loadedMemo?.id);
-		// console.log("flowNodes from db: ", flowNodes);
-		// console.log("flowEdges from db: ", flowEdges);
 		useFlow.setState({
 			currentFlowNodes: flowNodes,
 			currentFlowEdges: flowEdges,

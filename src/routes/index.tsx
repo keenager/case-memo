@@ -32,7 +32,6 @@ export const Route = createFileRoute("/")({
 function Index() {
 	const { cases, courts } = Route.useLoaderData();
 
-	// console.log("Loaded cases:", cases);
 	const setSelectedCourtId = useDefaultCourt((state) => state.updateCourtId);
 	const [searchNumber, setSearchNumber] = useState<string | undefined>(
 		undefined,

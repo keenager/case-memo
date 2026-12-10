@@ -35,8 +35,6 @@ export default function UpdateCaseDialog({
 	});
 
 	async function onSubmit(data: z.infer<typeof newCaseFormSchema>) {
-		console.log("Form submitted:", data);
-		// Here you can handle the form submission, e.g., save to database or state
 		try {
 			const db = await getDB();
 
@@ -48,7 +46,7 @@ export default function UpdateCaseDialog({
 				await checkSameCase(data.courtId, data.caseNumber);
 			}
 
-			const result = await db.execute(
+			await db.execute(
 				`
 			    UPDATE cases
 				SET
@@ -79,7 +77,6 @@ export default function UpdateCaseDialog({
 					selectedCase.caseNumber,
 				],
 			);
-			console.log("Case saved:", result);
 		} catch (error) {
 			handleError(error);
 		}

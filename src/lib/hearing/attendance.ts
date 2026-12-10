@@ -10,9 +10,6 @@ export const saveAttendanceStatus = async (
 	const snakeName = toSnake(name);
 	const snakeName2 = getOppositeName(snakeName);
 
-	// console.log(
-	// 	`저장할 내용: 기일 ID ${hearingId} ${snakeName} = ${status} ${snakeName2} = ${!status} 출석 = ${attended}, 불출석 = ${notAttended}`,
-	// );
 	try {
 		const db = await getDB();
 		await db.execute(

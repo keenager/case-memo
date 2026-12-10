@@ -75,7 +75,6 @@ const placeNode = ({ node, depthX, depthY, style }: PlaceProps) => {
 		extent: typeof node.parentId && "parent",
 		data: { category: node.category, content: node.content },
 	};
-	// console.log("newNode: ", newNode);
 	if (existIdx < 0) {
 		nodesClassified.push(newNode);
 	} else {
@@ -94,7 +93,6 @@ const circulate = (
 			cordYList[keys[i]] += 1;
 		}
 		cordYList[`inner-${node.category}`] = 0; // innerY
-		// console.log("node, cordYList", node, cordYList);
 		const children = parentsChildren[node.id] as
 			| FlowNodeWithContent[]
 			| undefined;
@@ -124,7 +122,6 @@ const circulate = (
 			cordYList[`${children[0].category}`] = 0; // childrenY
 			circulate(children, parentsChildren, cordYList);
 			style.height = (cordYList[`inner-${node.category}`] + 1) * NODE_OFFSET_Y;
-			// console.log("node, cordYList", node, cordYList);
 			placeNode(nodeInfo);
 		}
 	});
@@ -139,7 +136,6 @@ export const classifyNodes = (nodeList: FlowNodeWithContent[]) => {
 
 	circulate(reliefList, parentsChildren);
 	circulate(defenseList, parentsChildren);
-	console.log("nodesClassified: ", nodesClassified);
 
 	return nodesClassified;
 };

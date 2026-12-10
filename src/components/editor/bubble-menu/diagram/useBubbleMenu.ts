@@ -48,7 +48,6 @@ export const useBubbleMenu = ({ editor }: { editor: Editor }) => {
 		const nodeName = node.type.name;
 		// editor.getAttributes()는 현재 선택된 노드를 대상으로 함.
 		const paraId = editor.getAttributes(nodeName).id;
-		// console.log({ currentMemoId, paraId, party, category, parentId });
 
 		const { party, category, parentId } = selectedNode;
 
@@ -70,7 +69,7 @@ export const useBubbleMenu = ({ editor }: { editor: Editor }) => {
 					[currentMemoId, paraId, party, category, parentId],
 				);
 			}
-			console.log(result);
+
 			const newFlowNode: FlowNodeWithContent = {
 				id: isUpdate ? 0 : (result.lastInsertId ?? 0),
 				memoId: currentMemoId ?? 0,

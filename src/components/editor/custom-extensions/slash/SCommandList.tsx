@@ -38,7 +38,6 @@ export const SCommandList = forwardRef<SCommandListRef, SCommandListProps>(
 					return true;
 				} else if (event.key === "Enter") {
 					const title = props.items[selectedIdx].title;
-					console.log("title: ", title);
 					if (title === "증거") {
 						document.getElementById("eviBtn")?.click();
 					} else if (title === "서면") {

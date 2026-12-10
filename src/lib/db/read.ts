@@ -50,7 +50,6 @@ export const getMemo = async ({
 		values.push(hearingId);
 	}
 	const result = (await db.select(query, values)) as SnakeCase<Memo>[];
-	console.log("loadedMemo: ", result);
 
 	return result.length > 0 ? camelizeKeys(result[0]) : undefined;
 };
@@ -105,7 +104,6 @@ export const getFlowEdges = async (memoId: number | undefined) => {
 		`SELECT * FROM flow_edges WHERE memo_id = $1`,
 		[memoId],
 	);
-	console.log("flowEdges from db: ", result);
 
 	return result.length > 0 ? result.map((row) => camelizeKeys(row)) : [];
 };

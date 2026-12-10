@@ -31,15 +31,13 @@ export default function UpdateHearingDialog({ targetHearing }: Props) {
 	});
 
 	async function onSubmit(data: z.infer<typeof newHearingFormSchema>) {
-		console.log("Form submitted:", data);
-		// Here you can handle the form submission, e.g., save to database or state
 		try {
 			const db = await getDB();
 
 			// 같은 기일이 이미 존재한다면 경고를 띄우기.
 			await checkSameHearing(caseId, data.hearingDate, data.hearingTime);
 
-			const result = await db.execute(
+			await db.execute(
 				`
 			    UPDATE hearings
 				SET
@@ -50,7 +48,6 @@ export default function UpdateHearingDialog({ targetHearing }: Props) {
 			`,
 				[data.hearingDate, data.hearingTime, targetHearing.id],
 			);
-			console.log("Hearing saved:", result);
 
 			let idx = -1;
 

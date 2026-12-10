@@ -20,8 +20,6 @@ export default function syncDocWithDB(editor: Editor, todoList: TodoInFront[]) {
 		todo: TodoInFront | undefined;
 	}[] = [];
 
-	// console.log("doc: ", doc);
-
 	doc.descendants((node, pos) => {
 		if (node.type.name === "taskItem") {
 			const existingChecked = Boolean(node.attrs.checked);
@@ -49,8 +47,6 @@ export default function syncDocWithDB(editor: Editor, todoList: TodoInFront[]) {
 		}
 	});
 
-	// console.log("syncTargets: ", syncTargets);
-
 	let hasChanges = false;
 
 	for (let i = syncTargets.length - 1; i >= 0; i--) {
@@ -59,7 +55,6 @@ export default function syncDocWithDB(editor: Editor, todoList: TodoInFront[]) {
 
 		if (!todo) {
 			// 리스트에서 삭제된 경우
-			console.log("delete todo start.");
 			// 하이라이트 제거
 			tr.removeMark(textFrom, textTo, todoMark);
 			// 체크박스 제거
@@ -67,12 +62,10 @@ export default function syncDocWithDB(editor: Editor, todoList: TodoInFront[]) {
 			hasChanges = true;
 		} else if (existingChecked !== todo.isDone) {
 			// 완료 여부가 변경된 경우
-			console.log("update todo isDone.");
 			tr.setNodeAttribute(taskPos, "checked", todo.isDone);
 			hasChanges = true;
 		} else if (doc.textBetween(textFrom, textTo) !== todo.content) {
 			// 내용이 변경된 경우
-			console.log("update todo content");
 			// const updatedMark = todoMark.create({
 			// 	...existingMark.attrs,
 			// 	isDone: todo.isDone,

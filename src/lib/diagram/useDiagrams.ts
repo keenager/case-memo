@@ -89,8 +89,6 @@ export const useDiagrams = () => {
 	}, [loadedNodes, setCurrentFlowNodesWithContents, loadedEdges]);
 
 	const saveHandler = async () => {
-		console.log("nodes: ", nodes);
-		console.log("edges: ", edges);
 		if (!currentMemoId) return;
 
 		const flowEdges = edges.map<FlowEdge>((e) => ({

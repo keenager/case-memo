@@ -30,11 +30,8 @@ export default function useDialogForm({
 	});
 
 	async function onSubmit(data: z.infer<typeof schema>) {
-		console.log("Form submitted:", data);
-		// Here you can handle the form submission, e.g., save to database or state
 		try {
-			const result = await fnToDB(data);
-			console.log("Hearing saved:", result);
+			await fnToDB(data);
 		} catch (error) {
 			handleError(error);
 		}

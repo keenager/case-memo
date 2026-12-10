@@ -34,8 +34,6 @@ export default function NewCaseDialog({ courts }: { courts: SelectItemList }) {
 	});
 
 	async function onSubmit(data: z.infer<typeof newCaseFormSchema>) {
-		console.log("Form submitted:", data);
-		// Here you can handle the form submission, e.g., save to database or state
 		try {
 			const db = await getDB();
 
@@ -59,7 +57,6 @@ export default function NewCaseDialog({ courts }: { courts: SelectItemList }) {
 					data.defendantLawyer,
 				],
 			);
-			console.log("Case saved:", result);
 			setOpen(false); // Close the dialog after submission
 			form.reset(); // Reset the form after submission
 			navi({

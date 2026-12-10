@@ -29,8 +29,6 @@ export default function NewHearingDialog() {
 	});
 
 	async function onSubmit(data: z.infer<typeof newHearingFormSchema>) {
-		console.log("Form submitted:", data);
-		// Here you can handle the form submission, e.g., save to database or state
 		try {
 			const db = await getDB();
 
@@ -44,7 +42,6 @@ export default function NewHearingDialog() {
 			    `,
 				[caseId, data.hearingDate, data.hearingTime],
 			);
-			// console.log("Hearing saved:", result);
 
 			const newHearingId = result.lastInsertId!;
 			let idx: number = -1;

@@ -7,7 +7,6 @@ export default function SearchByCaseName({
 	search: string | undefined;
 	setSearch: React.Dispatch<React.SetStateAction<string | undefined>>;
 }) {
-	console.log("search: ", search);
 	return (
 		<Input
 			className="w-40"

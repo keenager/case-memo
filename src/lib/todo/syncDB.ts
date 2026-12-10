@@ -16,15 +16,12 @@ export const syncDBandListWithDoc = (
 
 		const prevNode = transaction.before.nodeAt(stepJson.from);
 		const nextNode = editor.state.doc.nodeAt(stepJson.from);
-		// console.log("prevNode: ", prevNode);
-		// console.log("nextNode: ", nextNode);
 
 		if (
 			prevNode?.type.name === "taskItem" &&
 			nextNode?.type.name === "taskItem" &&
 			prevNode.attrs.checked !== nextNode.attrs.checked
 		) {
-			// console.log("changed!!! changed value: ", nextNode.attrs.checked);
 			nextNode.descendants((childNode) => {
 				const todoId = getTodoIdFromNode(childNode);
 				if (todoId) {

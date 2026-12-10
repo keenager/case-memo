@@ -15,7 +15,6 @@ type Props = {
 
 export default function CourtSelect({ courts }: Props) {
 	const selectedCourtId = useDefaultCourt((state) => state.courtId);
-	// console.log("selectedCourtId: ", selectedCourtId);
 	const setSelectedCourtId = useDefaultCourt((state) => state.updateCourtId);
 
 	const itemList = [
