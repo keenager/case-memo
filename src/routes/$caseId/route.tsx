@@ -22,10 +22,10 @@ export const Route = createFileRoute("/$caseId")({
 
 		return { loadedCase: camelizeKeys(loadedCase) };
 	},
-	component: MemoLayout,
+	component: CaseHome,
 });
 
-function MemoLayout() {
+function CaseHome() {
 	const { loadedCase } = Route.useLoaderData();
 
 	return (

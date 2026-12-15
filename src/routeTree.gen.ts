@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CaseIdRouteRouteImport } from './routes/$caseId/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CaseIdIndexRouteImport } from './routes/$caseId/index'
 import { Route as CaseIdArgumentsSummaryRouteImport } from './routes/$caseId/arguments-summary'
 import { Route as CaseIdHearingsRouteRouteImport } from './routes/$caseId/hearings/route'
 import { Route as CaseIdNotesRouteImport } from './routes/$caseId/notes'
@@ -36,6 +37,11 @@ const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
   getParentRoute: () => rootRouteImport,
+} as any)
+const CaseIdIndexRoute = CaseIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CaseIdRouteRoute,
 } as any)
 const CaseIdArgumentsSummaryRoute = CaseIdArgumentsSummaryRouteImport.update({
   id: '/arguments-summary',
@@ -94,19 +100,20 @@ export interface FileRoutesByFullPath {
   '/$caseId/notes': typeof CaseIdNotesRoute
   '/$caseId/principles-precedents': typeof CaseIdPrinciplesPrecedentsRoute
   '/$caseId/witness-testimony': typeof CaseIdWitnessTestimonyRoute
+  '/$caseId/': typeof CaseIdIndexRoute
   '/$caseId/hearings/$hearingId': typeof CaseIdHearingsHearingIdRoute
   '/$caseId/trirals/$trialsId': typeof CaseIdTriralsTrialsIdRoute
   '/$caseId/hearings/': typeof CaseIdHearingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$caseId': typeof CaseIdRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/$caseId/trirals': typeof CaseIdTriralsRouteRouteWithChildren
   '/$caseId/arguments-summary': typeof CaseIdArgumentsSummaryRoute
   '/$caseId/notes': typeof CaseIdNotesRoute
   '/$caseId/principles-precedents': typeof CaseIdPrinciplesPrecedentsRoute
   '/$caseId/witness-testimony': typeof CaseIdWitnessTestimonyRoute
+  '/$caseId': typeof CaseIdIndexRoute
   '/$caseId/hearings/$hearingId': typeof CaseIdHearingsHearingIdRoute
   '/$caseId/trirals/$trialsId': typeof CaseIdTriralsTrialsIdRoute
   '/$caseId/hearings': typeof CaseIdHearingsIndexRoute
@@ -122,6 +129,7 @@ export interface FileRoutesById {
   '/$caseId/notes': typeof CaseIdNotesRoute
   '/$caseId/principles-precedents': typeof CaseIdPrinciplesPrecedentsRoute
   '/$caseId/witness-testimony': typeof CaseIdWitnessTestimonyRoute
+  '/$caseId/': typeof CaseIdIndexRoute
   '/$caseId/hearings/$hearingId': typeof CaseIdHearingsHearingIdRoute
   '/$caseId/trirals/$trialsId': typeof CaseIdTriralsTrialsIdRoute
   '/$caseId/hearings/': typeof CaseIdHearingsIndexRoute
@@ -138,19 +146,20 @@ export interface FileRouteTypes {
     | '/$caseId/notes'
     | '/$caseId/principles-precedents'
     | '/$caseId/witness-testimony'
+    | '/$caseId/'
     | '/$caseId/hearings/$hearingId'
     | '/$caseId/trirals/$trialsId'
     | '/$caseId/hearings/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/$caseId'
     | '/about'
     | '/$caseId/trirals'
     | '/$caseId/arguments-summary'
     | '/$caseId/notes'
     | '/$caseId/principles-precedents'
     | '/$caseId/witness-testimony'
+    | '/$caseId'
     | '/$caseId/hearings/$hearingId'
     | '/$caseId/trirals/$trialsId'
     | '/$caseId/hearings'
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/$caseId/notes'
     | '/$caseId/principles-precedents'
     | '/$caseId/witness-testimony'
+    | '/$caseId/'
     | '/$caseId/hearings/$hearingId'
     | '/$caseId/trirals/$trialsId'
     | '/$caseId/hearings/'
@@ -198,6 +208,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$caseId/': {
+      id: '/$caseId/'
+      path: '/'
+      fullPath: '/$caseId/'
+      preLoaderRoute: typeof CaseIdIndexRouteImport
+      parentRoute: typeof CaseIdRouteRoute
     }
     '/$caseId/arguments-summary': {
       id: '/$caseId/arguments-summary'
@@ -296,6 +313,7 @@ interface CaseIdRouteRouteChildren {
   CaseIdNotesRoute: typeof CaseIdNotesRoute
   CaseIdPrinciplesPrecedentsRoute: typeof CaseIdPrinciplesPrecedentsRoute
   CaseIdWitnessTestimonyRoute: typeof CaseIdWitnessTestimonyRoute
+  CaseIdIndexRoute: typeof CaseIdIndexRoute
 }
 
 const CaseIdRouteRouteChildren: CaseIdRouteRouteChildren = {
@@ -305,6 +323,7 @@ const CaseIdRouteRouteChildren: CaseIdRouteRouteChildren = {
   CaseIdNotesRoute: CaseIdNotesRoute,
   CaseIdPrinciplesPrecedentsRoute: CaseIdPrinciplesPrecedentsRoute,
   CaseIdWitnessTestimonyRoute: CaseIdWitnessTestimonyRoute,
+  CaseIdIndexRoute: CaseIdIndexRoute,
 }
 
 const CaseIdRouteRouteWithChildren = CaseIdRouteRoute._addFileChildren(
