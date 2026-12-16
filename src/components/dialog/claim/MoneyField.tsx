@@ -1,11 +1,11 @@
 import type { Matcher } from "react-day-picker";
 import { type UseFormReturn, useFieldArray } from "react-hook-form";
 import { Button } from "@/components/ui/button";
+import type { MoneyFormType } from "@/lib/case-overview/schema";
 import { DatePickField } from "../fields/DatePickField";
 import NumberField from "../fields/NumberField";
-import type { ClaimFormType } from "./ClaimAddDialog";
 
-export default ({ form }: { form: UseFormReturn<ClaimFormType> }) => {
+export default ({ form }: { form: UseFormReturn<MoneyFormType> }) => {
 	const { fields, append, remove } = useFieldArray({
 		name: "interest",
 		control: form.control,
