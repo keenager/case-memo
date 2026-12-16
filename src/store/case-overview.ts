@@ -1,17 +1,20 @@
 import { create } from "zustand";
-import type { Overview } from "@/components/case-overview/CaseOverview";
-import type {
-	ClaimFormType,
-	MoneyFormType,
-	PropertyFormType,
-} from "@/lib/case-overview/schema";
+import type { Claim, Overview } from "@/lib/case-overview/types";
 
 type State = {
-	overviewList: (Overview<MoneyFormType> | Overview<PropertyFormType>)[];
+	overviewList: Overview<Claim>[];
+	selectedClaimType: Claim | null;
 };
 
-export const useOverview = create<State>(() => ({ overviewList: [] }));
+export const useOverview = create<State>(() => ({
+	overviewList: [],
+	selectedClaimType: null,
+}));
 
-export const setOverviewList = (newList: Overview<ClaimFormType>[]) => {
+export const setOverviewList = (newList: Overview<Claim>[]) => {
 	useOverview.setState({ overviewList: newList });
+};
+
+export const setSelectedClaimType = (newType: Claim | null) => {
+	useOverview.setState({ selectedClaimType: newType });
 };

@@ -7,37 +7,11 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import type {
-	ClaimFormType,
-	MoneyFormType,
-	PropertyFormType,
-} from "@/lib/case-overview/schema";
+import type { MoneyFormType } from "@/lib/case-overview/types";
 import { formattedDate } from "@/lib/date";
 import { useOverview } from "@/store/case-overview";
 import Decision from "./Decision";
 import SelectResult from "./SelectResult";
-
-export type Overview2 = {
-	claim: ClaimFormType;
-	decision: string | MoneyFormType | undefined;
-	result: string | undefined | undefined;
-};
-
-export type Overview<T extends ClaimFormType> = T extends {
-	claimType: "money";
-}
-	? {
-			claimType: "money";
-			claim: T;
-			decision: MoneyFormType | undefined;
-			result: string | undefined;
-		}
-	: {
-			claimType: "property";
-			claim: T;
-			decision: PropertyFormType | undefined;
-			result: string | undefined;
-		};
 
 export default ({ caseNumber }: { caseNumber: string }) => {
 	const overviewList = useOverview((s) => s.overviewList);
@@ -56,11 +30,11 @@ export default ({ caseNumber }: { caseNumber: string }) => {
 					{overviewList.map((overview, idx) => (
 						<TableRow
 							key={
-								overview.claim.claimType === "money"
-									? overview.claim.claimType +
+								overview.claimType === "money"
+									? overview.claimType +
 										overview.claim.principal +
 										overview.claim.interest
-									: overview.claim.claimType + overview.claim.property
+									: overview.claimType + overview.claim.object
 							}
 						>
 							<TableCell className="break-all">
@@ -71,7 +45,7 @@ export default ({ caseNumber }: { caseNumber: string }) => {
 								{overview.claimType === "property" && (
 									<div>
 										<span>청구 취지:</span>
-										<span>목적물: {overview.claim.property}</span>
+										<span>목적물: {overview.claim.object}</span>
 									</div>
 								)}
 							</TableCell>

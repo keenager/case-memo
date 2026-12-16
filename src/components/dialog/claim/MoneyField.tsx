@@ -1,7 +1,7 @@
 import type { Matcher } from "react-day-picker";
 import { type UseFormReturn, useFieldArray } from "react-hook-form";
 import { Button } from "@/components/ui/button";
-import type { MoneyFormType } from "@/lib/case-overview/schema";
+import type { MoneyFormType } from "@/lib/case-overview/types";
 import { DatePickField } from "../fields/DatePickField";
 import NumberField from "../fields/NumberField";
 

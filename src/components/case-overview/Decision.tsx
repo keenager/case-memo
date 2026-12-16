@@ -4,22 +4,31 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+	type Claim,
 	type MoneyFormType,
 	MoneySchema,
-	type PropertyFormType,
-} from "@/lib/case-overview/schema";
+	type Overview,
+} from "@/lib/case-overview/types";
 import { setOverviewList, useOverview } from "@/store/case-overview";
 import MoneyField from "../dialog/claim/MoneyField";
 import MakeDialog from "../dialog/MakeDialog";
-import { DisplayMoney, type Overview } from "./CaseOverview";
+import { DisplayMoney } from "./CaseOverview";
 
-export default function ({
+export default function Decision({
 	overview,
 	idx,
 }: {
-	overview: Overview<MoneyFormType> | Overview<PropertyFormType>;
+	overview: Overview<Claim>;
 	idx: number;
 }) {
+	const [propertyDecision, setPropertyDecision] = useState("");
+	const onSave = () => {
+		const newList = [...useOverview.getState().overviewList];
+		const targetOverview = newList[idx] as Overview<"property">;
+		targetOverview.decision = { object: propertyDecision };
+		setOverviewList(newList);
+	};
+
 	switch (overview.claimType) {
 		case "money":
 			if (overview.decision) {
@@ -29,12 +38,14 @@ export default function ({
 			}
 		case "property":
 			if (overview.decision) {
-				return <div>{overview.decision.property}</div>;
+				return <div>{overview.decision.object}</div>;
 			} else {
 				return (
 					<div className="flex">
-						<Input />
-						<Button>저장</Button>
+						<Input
+							onChange={(e) => setPropertyDecision(e.currentTarget.value)}
+						/>
+						<Button onClick={onSave}>저장</Button>
 					</div>
 				);
 			}
@@ -46,7 +57,6 @@ const AddDecisionAgainstMoneyClaim = ({ idx }: { idx: number }) => {
 	const form = useForm<MoneyFormType>({
 		resolver: zodResolver(MoneySchema),
 		defaultValues: {
-			claimType: "money",
 			interest: [{ period: { from: new Date(), to: new Date() }, rate: 5 }],
 		},
 		mode: "onChange",

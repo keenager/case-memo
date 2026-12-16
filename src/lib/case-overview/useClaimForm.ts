@@ -1,23 +1,21 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import {
-	ClaimFormSchema,
-	type ClaimFormType,
-} from "@/lib/case-overview/schema";
+import { useOverview } from "@/store/case-overview";
+import { type ClaimForm, claimSchemaMap } from "./types";
 
 export default () => {
 	const [open, setOpen] = useState(false);
-	const form = useForm<ClaimFormType>({
-		resolver: zodResolver(ClaimFormSchema),
+	const selectedClaimType = useOverview((s) => s.selectedClaimType);
+	const form = useForm<ClaimForm>({
+		resolver: zodResolver(claimSchemaMap[selectedClaimType ?? "money"]),
 		defaultValues: {
-			claimType: undefined,
 			interest: [{ period: { from: new Date(), to: new Date() }, rate: 5 }],
 		},
 		mode: "onChange",
 	});
 
-	const onSubmit = (data: ClaimFormType) => {
+	const onSubmit = (data: ClaimForm) => {
 		// setClaim(data);
 		console.log(data);
 		form.reset();
