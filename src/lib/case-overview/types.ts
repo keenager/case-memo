@@ -1,3 +1,4 @@
+import type React from "react";
 import z from "zod";
 import { formattedDate } from "@/lib/date";
 
@@ -54,12 +55,13 @@ export const PropertySchema = z.object({
 // 	{ error: "목록에서 유형을 선택하세요." },
 // );
 
+// export type ClaimFormType = z.infer<typeof ClaimFormSchema>;
+
 export const claimSchemaMap = {
 	money: MoneySchema,
 	property: PropertySchema,
 };
 
-// export type ClaimFormType = z.infer<typeof ClaimFormSchema>;
 export type MoneyFormType = z.infer<typeof MoneySchema>;
 export type PropertyFormType = z.infer<typeof PropertySchema>;
 
@@ -71,19 +73,18 @@ type ClaimFormMap = {
 };
 export type ClaimForm<T extends Claim = Claim> = ClaimFormMap[T];
 
-type OverviewMap = {
-	money: {
-		claimType: "money";
-		claim: MoneyFormType;
-		decision: MoneyFormType | undefined;
-		result: string | undefined;
-	};
-	property: {
-		claimType: "property";
-		claim: PropertyFormType;
-		decision: PropertyFormType | undefined;
-		result: string | undefined;
-	};
+export type ResultToClaim = {
+	full: React.JSX.Element;
+	part: React.JSX.Element;
+	dismissal: React.JSX.Element;
 };
 
-export type Overview<T extends Claim = Claim> = OverviewMap[T];
+export type Overview<T extends Claim = Claim> = T extends Claim
+	? {
+			id: number;
+			claimType: T;
+			claim: ClaimForm<T>;
+			decision: ClaimForm<T> | undefined;
+			result: keyof ResultToClaim | undefined;
+		}
+	: never;

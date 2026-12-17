@@ -1,45 +1,26 @@
+import { useParams } from "@tanstack/react-router";
 import type { UseFormReturn } from "react-hook-form";
 import MakeDialog from "@/components/dialog/MakeDialog";
 import { Button } from "@/components/ui/button";
-import type { ClaimForm, MoneyFormType } from "@/lib/case-overview/types";
+import type { MoneyFormType } from "@/lib/case-overview/types";
 import useClaimForm from "@/lib/case-overview/useClaimForm";
-import { setOverviewList, useOverview } from "@/store/case-overview";
-import TextField from "../fields/TextField";
+import { useOverview } from "@/store/case-overview";
+import TextField from "../../dialog/fields/TextField";
 import MoneyField from "./MoneyField";
 import SelectClaimType from "./SelectClaimType";
 
 export default () => {
-	const { open, setOpen, form, onSubmit } = useClaimForm();
+	const { caseId } = useParams({ strict: false });
+	const { open, setOpen, form, onSubmit } = useClaimForm(caseId);
 	const selectedClaimType = useOverview((s) => s.selectedClaimType);
 
 	const props = {
 		open,
 		setOpen,
 		title: "청구취지 추가",
-		onSubmit: form.handleSubmit(
-			(data) => {
-				onSubmit(data);
-				setOverviewList([
-					...useOverview.getState().overviewList,
-					selectedClaimType === "money"
-						? {
-								claimType: "money",
-								claim: data as ClaimForm<"money">,
-								decision: undefined,
-								result: undefined,
-							}
-						: {
-								claimType: "property",
-								claim: data as ClaimForm<"property">,
-								decision: undefined,
-								result: undefined,
-							},
-				]);
-			},
-			(error) => {
-				console.log(error);
-			},
-		),
+		onSubmit: form.handleSubmit(onSubmit, (error) => {
+			console.log(error);
+		}),
 	};
 
 	return (
@@ -48,6 +29,7 @@ export default () => {
 				onClick={() => {
 					form.reset();
 				}}
+				size={"sm"}
 			>
 				청구취지 추가
 			</Button>

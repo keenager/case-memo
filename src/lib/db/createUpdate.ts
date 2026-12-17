@@ -1,5 +1,7 @@
 import type { QueryResult } from "@tauri-apps/plugin-sql";
+import { toast } from "@/components/ui/toast";
 import { getDB } from "@/lib/db/db";
+import type { Claim, ClaimForm, Overview } from "../case-overview/types";
 import type { TodoInFront } from "../todo/types";
 
 export const createUpdateTodo = async (
@@ -34,4 +36,36 @@ export const createUpdateTodo = async (
 			break;
 	}
 	return result;
+};
+
+export const createUpdateOverview = async (
+	params:
+		| { caseId: string; claimType: Claim; data: ClaimForm }
+		| {
+				overviewId: number;
+				target: Exclude<keyof Overview, "id" | "claimType">;
+				data: ClaimForm | string;
+		  },
+) => {
+	try {
+		const db = await getDB();
+		let result: QueryResult;
+
+		if ("caseId" in params) {
+			result = await db.execute(
+				`INSERT INTO case_overview (case_id, claim_type, claim)
+			VALUES ($1, $2, $3)`,
+				[Number(params.caseId), params.claimType, JSON.stringify(params.data)],
+			);
+		} else {
+			result = await db.execute(
+				`UPDATE case_overview SET ${params.target} = $1 WHERE id = $2`,
+				[params.data, params.overviewId],
+			);
+		}
+
+		return result;
+	} catch (error) {
+		toast.add({ title: "에러", description: String(error) });
+	}
 };

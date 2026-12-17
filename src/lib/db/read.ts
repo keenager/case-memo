@@ -3,6 +3,7 @@ import type { CaseInFront } from "@/lib/case";
 import { strToDate } from "@/lib/date";
 import type { Memo } from "@/lib/memo/types";
 import type { CaseInDB } from "../case";
+import type { Claim, Overview } from "../case-overview/types";
 import type { SectionCategory } from "../constants/sections";
 import type { FlowEdge, FlowNode } from "../diagram/types";
 import { handleError } from "../error";
@@ -142,6 +143,50 @@ export const readTodos = async (): Promise<TodoInFrontWithInfo[] | null> => {
 
 			return todoListWithInfo;
 		}
+	} catch (error) {
+		handleError(error);
+		return [];
+	}
+};
+
+export const readOverviews = async (caseId: number): Promise<Overview[]> => {
+	try {
+		const db = await getDB();
+		const result: {
+			id: number;
+			claimType: Claim;
+			claim: string;
+			decision?: string;
+			result?: string;
+		}[] = await db.select(`SELECT * FROM case_overview WHERE case_id = $1`, [
+			caseId,
+		]);
+		const list = result.map((overview) => {
+			const camelized = camelizeKeys(overview);
+			switch (camelized.claimType) {
+				case "money": {
+					return {
+						...camelized,
+						claim: JSON.parse(camelized.claim),
+						decision: camelized.decision
+							? JSON.parse(camelized.decision)
+							: undefined,
+					} as Overview<"money">;
+				}
+				case "property":
+					return {
+						...camelized,
+						claim: JSON.parse(camelized.claim),
+						decision: camelized.decision
+							? JSON.parse(camelized.decision)
+							: undefined,
+					} as Overview<"property">;
+				default:
+					throw new Error("잘못된 유형입니다.");
+			}
+		});
+
+		return list;
 	} catch (error) {
 		handleError(error);
 		return [];

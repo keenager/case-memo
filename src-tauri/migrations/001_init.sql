@@ -77,3 +77,12 @@ CREATE TABLE IF NOT EXISTS flow_edges (
     target_id       INTEGER NOT NULL REFERENCES flow_nodes(id),
 	label			TEXT
 );
+
+CREATE TABLE IF NOT EXISTS case_overview (
+	id				INTEGER PRIMARY KEY,
+	case_id			INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+	claim_type		TEXT NOT NULL,
+	claim			TEXT,
+	decision		TEXT,
+	result			TEXT
+);
