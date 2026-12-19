@@ -1,33 +1,48 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Pencil } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import MakeDialog from "@/components/dialog/MakeDialog";
 import { Button } from "@/components/ui/button";
-import { type MoneyFormType, MoneySchema } from "@/lib/case-overview/types";
+import {
+	type MoneyFormType,
+	MoneySchema,
+	type Overview,
+} from "@/lib/case-overview/types";
 import { createUpdateOverview } from "@/lib/db/createUpdate";
 import { setOverviewList, useOverview } from "@/store/case-overview";
 import MoneyField from "./MoneyField";
 
-export default function DecisionAddToMoneyClaim({ idx }: { idx: number }) {
+type Props = {
+	idx: number;
+	target: Exclude<keyof Overview, "id" | "claimType" | "result">;
+	money?: MoneyFormType;
+};
+
+//여기서는 무조건 UPDATE 처리임. INSERT는 청구취지 추가 버튼에서만.
+export default function MoneyDialog({ idx, target, money }: Props) {
 	const [open, setOpen] = useState(false);
 	const form = useForm<MoneyFormType>({
 		resolver: zodResolver(MoneySchema),
-		defaultValues: {
-			interest: [{ period: { from: new Date(), to: new Date() }, rate: 5 }],
+		defaultValues: money ?? {
+			principal: undefined,
+			interest: [
+				{ period: { from: new Date(), to: new Date() }, rate: undefined },
+			],
 		},
-		mode: "onChange",
+		mode: "onSubmit",
 	});
 	const onSubmit = async (data: MoneyFormType) => {
 		const result = await createUpdateOverview({
 			overviewId: useOverview.getState().overviewList[idx].id,
-			target: "decision",
+			target,
 			data,
 		});
-		if (!result) {
+		if (!result?.rowsAffected) {
 			return;
 		}
 		const newList = [...useOverview.getState().overviewList];
-		newList[idx].decision = data;
+		newList[idx][target] = data;
 		setOverviewList(newList);
 		setOpen(false);
 		form.reset();
@@ -44,7 +59,9 @@ export default function DecisionAddToMoneyClaim({ idx }: { idx: number }) {
 
 	return (
 		<MakeDialog {...props}>
-			<Button>추가</Button>
+			<Button variant="ghost">
+				<Pencil size={12} />
+			</Button>
 			<MoneyField form={form} />
 		</MakeDialog>
 	);

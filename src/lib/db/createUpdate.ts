@@ -40,8 +40,9 @@ export const createUpdateTodo = async (
 
 export const createUpdateOverview = async (
 	params:
-		| { caseId: string; claimType: Claim; data: ClaimForm }
+		| { caseId: string; claimType: Claim; data: ClaimForm } //create
 		| {
+				//update
 				overviewId: number;
 				target: Exclude<keyof Overview, "id" | "claimType">;
 				data: ClaimForm | string;
@@ -60,7 +61,12 @@ export const createUpdateOverview = async (
 		} else {
 			result = await db.execute(
 				`UPDATE case_overview SET ${params.target} = $1 WHERE id = $2`,
-				[params.data, params.overviewId],
+				[
+					typeof params.data === "string"
+						? params.data
+						: JSON.stringify(params.data),
+					params.overviewId,
+				],
 			);
 		}
 

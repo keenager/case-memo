@@ -3,7 +3,7 @@ import type { CaseInFront } from "@/lib/case";
 import { strToDate } from "@/lib/date";
 import type { Memo } from "@/lib/memo/types";
 import type { CaseInDB } from "../case";
-import type { Claim, Overview } from "../case-overview/types";
+import type { Claim, ClaimForm, Overview } from "../case-overview/types";
 import type { SectionCategory } from "../constants/sections";
 import type { FlowEdge, FlowNode } from "../diagram/types";
 import { handleError } from "../error";
@@ -150,6 +150,17 @@ export const readTodos = async (): Promise<TodoInFrontWithInfo[] | null> => {
 };
 
 export const readOverviews = async (caseId: number): Promise<Overview[]> => {
+	const parseMoney = (target: string) => {
+		const parsed = JSON.parse(target) as ClaimForm<"money">;
+		parsed.interest = parsed.interest.map((item) => ({
+			...item,
+			period: {
+				from: new Date(item.period.from),
+				to: new Date(item.period.to),
+			},
+		}));
+		return parsed;
+	};
 	try {
 		const db = await getDB();
 		const result: {
@@ -167,9 +178,9 @@ export const readOverviews = async (caseId: number): Promise<Overview[]> => {
 				case "money": {
 					return {
 						...camelized,
-						claim: JSON.parse(camelized.claim),
+						claim: parseMoney(camelized.claim),
 						decision: camelized.decision
-							? JSON.parse(camelized.decision)
+							? parseMoney(camelized.decision)
 							: undefined,
 					} as Overview<"money">;
 				}

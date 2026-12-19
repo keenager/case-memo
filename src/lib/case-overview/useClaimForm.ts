@@ -4,21 +4,25 @@ import { useForm } from "react-hook-form";
 import { toast } from "@/components/ui/toast";
 import { setOverviewList, useOverview } from "@/store/case-overview";
 import { createUpdateOverview } from "../db/createUpdate";
-import { type ClaimForm, claimSchemaMap } from "./types";
+import { type ClaimForm, claimSchemaMap, type Overview } from "./types";
 
 export default function useClaimForm(caseId: string | undefined) {
 	const [open, setOpen] = useState(false);
 	const selectedClaimType = useOverview((s) => s.selectedClaimType);
+
 	const form = useForm<ClaimForm>({
 		resolver: zodResolver(claimSchemaMap[selectedClaimType ?? "money"]),
 		defaultValues: {
-			interest: [{ period: { from: new Date(), to: new Date() }, rate: 5 }],
+			principal: undefined,
+			interest: [
+				{ period: { from: new Date(), to: new Date() }, rate: undefined },
+			],
+			object: "",
 		},
 		mode: "onChange",
 	});
 
 	const onSubmit = async (data: ClaimForm) => {
-		console.log("data: ", data);
 		if (!caseId) {
 			toast.add({
 				title: "에러",
@@ -33,16 +37,16 @@ export default function useClaimForm(caseId: string | undefined) {
 			});
 			return;
 		}
+
 		const result = await createUpdateOverview({
-			caseId,
+			caseId: caseId,
 			claimType: selectedClaimType,
 			data,
 		});
 		if (!result?.lastInsertId) {
 			return;
 		}
-		setOverviewList([
-			...useOverview.getState().overviewList,
+		const newOne: Overview =
 			selectedClaimType === "money"
 				? {
 						id: result.lastInsertId,
@@ -57,8 +61,9 @@ export default function useClaimForm(caseId: string | undefined) {
 						claim: data as ClaimForm<"property">,
 						decision: undefined,
 						result: undefined,
-					},
-		]);
+					};
+
+		setOverviewList([...useOverview.getState().overviewList, newOne]);
 		form.reset();
 		setOpen(false);
 	};

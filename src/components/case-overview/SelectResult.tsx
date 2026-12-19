@@ -10,6 +10,12 @@ import type { Claim, Overview, ResultToClaim } from "@/lib/case-overview/types";
 import { createUpdateOverview } from "@/lib/db/createUpdate";
 import { setOverviewList, useOverview } from "@/store/case-overview";
 
+const ITEMS: ResultToClaim = {
+	full: <Circle />,
+	part: <Triangle />,
+	dismissal: <X />,
+};
+
 export default function ({
 	overview,
 	idx,
@@ -17,14 +23,9 @@ export default function ({
 	overview: Overview<Claim>;
 	idx: number;
 }) {
-	const items: ResultToClaim = {
-		full: <Circle />,
-		part: <Triangle />,
-		dismissal: <X />,
-	};
-	const resultTypes = Object.keys(items) as (keyof ResultToClaim)[];
+	const resultTypes = Object.keys(ITEMS) as (keyof ResultToClaim)[];
 
-	const changeHandler = async (value: keyof typeof items | null) => {
+	const changeHandler = async (value: keyof typeof ITEMS | null) => {
 		if (!value) {
 			return;
 		}
@@ -33,23 +34,32 @@ export default function ({
 			target: "result",
 			data: value,
 		});
-		if (!result) {
+		if (!result?.rowsAffected) {
 			return;
 		}
-		const newList = [...useOverview.getState().overviewList];
-		newList[idx].result = value;
+		const newList = useOverview.getState().overviewList.map((ov, index) => {
+			if (index === idx) {
+				return { ...ov, result: value };
+			} else {
+				return ov;
+			}
+		});
 		setOverviewList(newList);
 	};
 
 	return (
-		<Select items={items} value={overview.result} onValueChange={changeHandler}>
+		<Select
+			items={ITEMS}
+			value={overview.result ?? null}
+			onValueChange={changeHandler}
+		>
 			<SelectTrigger>
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent className="min-w-3 w-fit">
 				{resultTypes.map((type) => (
 					<SelectItem key={type} value={type}>
-						{items[type]}
+						{ITEMS[type]}
 					</SelectItem>
 				))}
 			</SelectContent>

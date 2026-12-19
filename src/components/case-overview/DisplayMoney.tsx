@@ -1,19 +1,27 @@
-import type { MoneyFormType } from "@/lib/case-overview/types";
+import type { MoneyFormType, Overview } from "@/lib/case-overview/types";
 import { formattedDate } from "@/lib/date";
+import MoneyDialog from "./form/MoneyDialog";
 
-export default ({ money }: { money: MoneyFormType }) => {
+export default (props: {
+	money: MoneyFormType;
+	idx: number;
+	target: Exclude<keyof Overview, "id" | "claimType" | "result">;
+}) => {
 	return (
-		<div>
-			<p>원금: {money.principal}</p>
+		<div className="flex justify-between items-center">
 			<div>
-				이자:{" "}
-				{money.interest.map((interest) => (
-					<p key={formattedDate(interest.period.from)}>
-						{formattedDate(interest.period.from)}부터{" "}
-						{formattedDate(interest.period.to)}까지 연 {interest.rate}%
-					</p>
-				))}
+				<p>원금: {props.money.principal}</p>
+				<div>
+					이자:{" "}
+					{props.money.interest.map((interest) => (
+						<p key={formattedDate(interest.period.from)}>
+							{formattedDate(interest.period.from)}부터{" "}
+							{formattedDate(interest.period.to)}까지 연 {interest.rate}%
+						</p>
+					))}
+				</div>
 			</div>
+			<MoneyDialog {...props} />
 		</div>
 	);
 };

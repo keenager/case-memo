@@ -29,7 +29,6 @@ export default () => {
 				onClick={() => {
 					form.reset();
 				}}
-				size={"sm"}
 			>
 				청구취지 추가
 			</Button>

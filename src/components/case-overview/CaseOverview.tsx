@@ -1,4 +1,4 @@
-import ClaimAddDialog from "@/components/case-overview/dialog/ClaimAddDialog";
+import ClaimAddDialog from "@/components/case-overview/form/ClaimAddDialog";
 import {
 	Table,
 	TableBody,
@@ -33,7 +33,7 @@ export default ({ caseNumber }: { caseNumber: string }) => {
 					{overviewList.map((overview, idx) => (
 						<TableRow key={overview.id}>
 							<TableCell>
-								<Claim overview={overview} />
+								<Claim overview={overview} idx={idx} />
 							</TableCell>
 							<TableCell>
 								<Decision overview={overview} idx={idx} />
