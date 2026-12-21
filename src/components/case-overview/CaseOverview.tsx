@@ -18,7 +18,7 @@ export default ({ caseNumber }: { caseNumber: string }) => {
 	return (
 		<div className="w-full p-1">
 			<div className="text-center">{caseNumber} 사건 Overview</div>
-			<Table className="table-fixed w-full">
+			<Table className="table-fixed w-full min-w-[750px]">
 				<TableHeader>
 					<TableRow>
 						<TableHead className="w-4/10">
