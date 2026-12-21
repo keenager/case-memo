@@ -65,7 +65,11 @@ export const claimSchemaMap = {
 export type MoneyFormType = z.infer<typeof MoneySchema>;
 export type PropertyFormType = z.infer<typeof PropertySchema>;
 
-export type Claim = "money" | "property";
+export const claim = {
+	money: "금전 청구",
+	property: "목적물 인도 청구",
+};
+export type Claim = keyof typeof claim;
 
 type ClaimFormMap = {
 	money: MoneyFormType;

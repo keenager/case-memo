@@ -24,7 +24,7 @@ export default function MoneyDialog({ idx, target, money }: Props) {
 	const [open, setOpen] = useState(false);
 	const form = useForm<MoneyFormType>({
 		resolver: zodResolver(MoneySchema),
-		defaultValues: money ?? {
+		defaultValues: {
 			principal: undefined,
 			interest: [
 				{ period: { from: new Date(), to: new Date() }, rate: undefined },
@@ -41,8 +41,15 @@ export default function MoneyDialog({ idx, target, money }: Props) {
 		if (!result?.rowsAffected) {
 			return;
 		}
-		const newList = [...useOverview.getState().overviewList];
-		newList[idx][target] = data;
+		const newList = useOverview.getState().overviewList.map((ov, index) => {
+			if (index === idx) {
+				const newOv = { ...ov };
+				newOv[target] = data;
+				return newOv;
+			} else {
+				return ov;
+			}
+		});
 		setOverviewList(newList);
 		setOpen(false);
 		form.reset();
@@ -59,7 +66,12 @@ export default function MoneyDialog({ idx, target, money }: Props) {
 
 	return (
 		<MakeDialog {...props}>
-			<Button variant="ghost">
+			<Button
+				variant="ghost"
+				onClick={() => {
+					money && form.reset(money, { keepDefaultValues: false });
+				}}
+			>
 				<Pencil size={12} />
 			</Button>
 			<MoneyField form={form} />

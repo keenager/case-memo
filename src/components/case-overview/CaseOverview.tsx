@@ -10,6 +10,7 @@ import {
 import { useOverview } from "@/store/case-overview";
 import Claim from "./Claim";
 import Decision from "./Decision";
+import DeleteOverviewItem from "./DeleteOverviewItem";
 import SelectResult from "./SelectResult";
 
 export default ({ caseNumber }: { caseNumber: string }) => {
@@ -20,13 +21,14 @@ export default ({ caseNumber }: { caseNumber: string }) => {
 			<Table className="table-fixed w-full">
 				<TableHeader>
 					<TableRow>
-						<TableHead className="w-4/9">
+						<TableHead className="w-4/10">
 							<div className="flex items-center gap-2">
 								청구취지 <ClaimAddDialog />
 							</div>
 						</TableHead>
-						<TableHead className="w-4/9">판단</TableHead>
-						<TableHead className="w-1/9">주문</TableHead>
+						<TableHead className="w-4/10">판단</TableHead>
+						<TableHead className="w-1/10">주문</TableHead>
+						<TableHead className="w-1/10"></TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -40,6 +42,9 @@ export default ({ caseNumber }: { caseNumber: string }) => {
 							</TableCell>
 							<TableCell>
 								<SelectResult overview={overview} idx={idx} />
+							</TableCell>
+							<TableCell>
+								<DeleteOverviewItem overview={overview} />
 							</TableCell>
 						</TableRow>
 					))}
